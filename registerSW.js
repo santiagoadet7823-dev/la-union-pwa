@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/la-union-pwa/sw.js', { scope: '/la-union-pwa/' })})}
