@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TOKENS — Sistema visual "LA UNIÓN"
+   Industrial / operativo. Fondo carbón, acento naranja señal
+   (chaleco reflectante / cinta de carga), datos en monoespaciada.
+   ============================================================ */
+@theme {
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-base: #121417;
+  --color-surface: #1a1d22;
+  --color-surface-2: #22262d;
+  --color-border: #2c3138;
+
+  --color-text: #edeef1;
+  --color-text-muted: #8a8f98;
+  --color-text-faint: #565b64;
+
+  --color-signal: #ff6a1a;
+  --color-signal-dim: #7a3c19;
+  --color-signal-soft: #3a2417;
+
+  --color-ok: #3ccb7f;
+  --color-ok-soft: #163826;
+  --color-pending: #f0b429;
+  --color-pending-soft: #3a2f10;
+  --color-danger: #ef4444;
+  --color-danger-soft: #3a1616;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Textura sutil tipo "chapa/metal" para superficies elevadas (firma discreta) */
+.surface-grain {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.035) 1px, transparent 0);
+  background-size: 14px 14px;
+}
